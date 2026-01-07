@@ -1,0 +1,282 @@
+:root {
+    --bg-dark: #0f172a;
+    --primary: #3b82f6;
+    --accent: #8b5cf6;
+    --gold: #f59e0b;
+    --text: #e2e8f0;
+    --glass: rgba(30, 41, 59, 0.7);
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Arxa fon */
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- HEADER --- */
+.header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.brand {
+    font-size: 1.8rem;
+    font-weight: 900;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* Müəllim Kartı */
+.teacher-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(0,0,0,0));
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.1);
+}
+
+.crown {
+    color: var(--gold);
+    font-size: 1.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.teacher-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.teacher-info .role {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.teacher-info .name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--gold);
+    text-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+}
+
+/* --- OYUN --- */
+.game-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 50px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Sol teref */
+.controls {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: monospace;
+    margin-bottom: 10px;
+}
+
+.visual-list {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.visual-list li {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    transition: 0.3s;
+}
+
+.visual-list li.done {
+    text-decoration: line-through;
+    color: #64748b;
+    background: rgba(0,0,0,0.2);
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+}
+
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6); }
+button:disabled { background: #475569; cursor: not-allowed; transform: none; box-shadow: none; opacity: 0.7; }
+
+.secondary-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: 1px solid #475569;
+    color: #94a3b8;
+    box-shadow: none;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+.secondary-btn:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+/* Çarx */
+.wheel-wrapper {
+    position: relative;
+    width: 450px;
+    height: 450px;
+    filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.3));
+}
+
+.pointer {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #ef4444;
+    font-size: 3rem;
+    z-index: 10;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.5));
+}
+
+/* Nəticə (sonluq) */
+.result-display {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 40px;
+    border-radius: 16px;
+    margin-top: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    min-width: 300px;
+}
+
+.result-display .label { color: #94a3b8; font-size: 0.9rem; }
+.result-display h2 { margin: 10px 0 0 0; font-size: 2.5rem; color: #4ade80; text-shadow: 0 0 20px rgba(74, 222, 128, 0.5); }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* --- FOOTER --- */
+.minimal-footer {
+    position: fixed; 
+    bottom: 0;
+    right: 0px;
+    width: auto;
+    padding: 20px;
+    text-align: right;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3); 
+    z-index: 100;
+    background: linear-gradient(to top, rgba(15, 23, 42, 1), transparent); 
+}
+
+.dev-name {
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.3s;
+}
+
+.social-links {
+    margin-top: 5px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-links a {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+
+.minimal-footer:hover .dev-name {
+    color: #fff; 
+}
+
+.social-links a:hover {
+    color: #fff;
+    transform: translateY(-6px); /* İkon yuxari qalxmasi ucun */
+}
+
+/* Instagram */
+.social-links a:nth-child(1):hover {
+    color: #E1306C;
+    text-shadow: 0 0 10px rgba(225, 48, 108, 0.6);
+}
+
+/* LinkedIn */
+.social-links a:nth-child(2):hover {
+    color: #0077b5;
+    text-shadow: 0 0 10px rgba(0, 119, 181, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .header { flex-direction: column; gap: 15px; }
+    .wheel-wrapper { width: 320px; height: 320px; }
+    .pointer { font-size: 2.5rem; top: -20px; }
+}

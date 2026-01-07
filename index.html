@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FULL STACK 5 - Sual Çarxı</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <i class="fa-solid fa-layer-group"></i> FULL STACK 5
+            </div>
+            <div class="teacher-card">
+                <div class="crown"><i class="fa-solid fa-crown"></i></div>
+                <div class="teacher-info">
+                    <span class="role">Müəllim</span>
+                    <span class="name">Əfraim</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="controls">
+                <h3><i class="fa-solid fa-users"></i> Tələbələr (İştirakçılar)</h3>
+                <textarea id="namesInput" placeholder="Adları bura yazın..."></textarea>
+                
+                <ul id="visualList" class="visual-list"></ul>
+
+                <button id="spinBtn">Çarxı Çevir <i class="fa-solid fa-rotate"></i></button>
+                <button id="resetBtn" class="secondary-btn"><i class="fa-solid fa-trash-arrow-up"></i> Sıfırla</button>
+            </div>
+
+            <div class="wheel-wrapper">
+                <div class="pointer"><i class="fa-solid fa-caret-down"></i></div>
+                <canvas id="wheel" width="500" height="500"></canvas>
+            </div>
+        </div>
+
+        <div class="result-display" id="resultDisplay">
+            <span class="label">Seçilən Proqramçı:</span>
+            <h2 id="winnerName">...</h2>
+        </div>
+    </div>
+
+   <footer class="minimal-footer">
+    <p>Created by <span class="dev-name">Ramo</span></p>
+    <div class="social-links">
+        <a href="https://www.instagram.com/ramohax?igsh=eTJqaDAwN2kyejgw" target="_blank" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/ramazan-h%C3%BCseynov-8545b1392?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" title="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+        </a>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
